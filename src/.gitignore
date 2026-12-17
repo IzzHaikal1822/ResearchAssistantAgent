@@ -1,0 +1,68 @@
+
+venv/
+.env
+__pycache__/
+*.pyc
+*.db
+```
+
+The `.env` file contains private information, so we do not want it uploaded to GitHub.
+
+---
+
+## 6. Prepare your document retrieval database
+
+Our assignment requires at least two tools.
+
+We will implement:
+
+<box border radius="lg" padding={3} gap={3}>
+  <row align="start" gap={3}>
+    <box background="rgba(37,99,235,0.12)" radius="md" size="44px" align="center" justify="center">
+      <icon name="globe" color="#3B82F6" size="xl"/>
+    </box>
+    <box flex="1" gap={1}>
+      **Tool 1: Web Search**
+
+      Searches the internet for research information using Tavily.
+    </box>
+  </row>
+  <divider color="subtle"/>
+  <row align="start" gap={3}>
+    <box background="rgba(13,148,136,0.12)" radius="md" size="44px" align="center" justify="center">
+      <icon name="file-search" color="#0D9488" size="xl"/>
+    </box>
+    <box flex="1" gap={1}>
+      **Tool 2: Document Retrieval**
+
+      Searches through text files stored inside our `documents` folder.
+    </box>
+  </row>
+</box>
+
+For our beginner implementation, we will use a simple keyword-matching retrieval system rather than a complicated vector database.
+
+This is a design decision: it makes the project easier to understand and demonstrates document retrieval without requiring another database service.
+
+Open `documents/ai_healthcare.txt` and insert:
+
+<CodeBlock language="text" editable>
+Artificial Intelligence in Healthcare
+
+Artificial Intelligence (AI) is increasingly used in
+healthcare to support medical professionals.
+
+One major application is medical image analysis.
+AI systems can analyse medical images and help
+identify patterns associated with diseases.
+
+Another application is disease prediction.
+Machine learning models can analyse patient data
+and identify patterns that may indicate health risks.
+
+AI is also used in drug discovery. Machine learning
+can help researchers analyse chemical compounds
+and investigate potential treatments.
+
+AI supports healthcare professionals but does not
+replace the need for professional medical judgement.
